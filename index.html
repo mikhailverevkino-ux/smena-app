@@ -8,7 +8,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--paper:#f1e6d3;--card:#fbf4e7;--ink:#2b1d14;--soft:#6b5846;--acc:#a3401f;--line:rgba(43,29,20,.22);--deep:#7d2d13}
+:root{--paper:#f1e6d3;--card:#fbf4e7;--ink:#2b1d14;--soft:#6b5846;--acc:#a3401f;--line:rgba(43,29,20,.22)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:#dccbb0;color:var(--ink);font:400 16px/1.5 Montserrat,system-ui,sans-serif}
@@ -25,10 +25,12 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .soft{color:var(--soft);font-size:14px}
 .note{color:var(--soft);font-size:13px;line-height:1.45}
 /* hero */
-.hero{background:var(--acc);color:var(--card);padding:20px 18px 18px}
-.hero h1{font:700 clamp(27px,8.2vw,35px)/1.08 Unbounded,sans-serif;text-transform:uppercase}
-.hero svg{display:block;width:100%;height:auto;margin-top:6px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-radius:14px;padding:4px}
+.hero{position:relative;background:#120e0c;color:var(--card);padding:0 18px 18px}
+.hero img{display:block;width:calc(100% + 36px);max-width:none;margin:0 -18px;height:clamp(300px,60vh,520px);object-fit:cover;object-position:50% 60%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,#120e0c 84%)}
+.hero h1{position:relative;font:700 clamp(29px,8.8vw,38px)/1.08 Unbounded,sans-serif;text-transform:uppercase;margin:-92px 0 18px}
+.hero .seg{position:relative;background:#3a302a}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;padding:4px}
 .seg button{min-height:46px;border-radius:11px;font-weight:600;color:#fbe9d6}
 .seg [aria-pressed=true]{background:var(--card);color:var(--ink)}
 .go{display:block;width:100%;min-height:54px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:17px;text-align:center}
@@ -60,7 +62,7 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .dish .plus{font-size:15px;margin-top:6px;padding-left:14px}
 .dish .plus i{font-size:17px}
 .ph{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0;background:var(--ink)}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;padding:18px 18px 0;scrollbar-width:none}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:18px;padding:0 18px 24px;scrollbar-width:none}
 .gal img{flex:none;height:228px;width:auto;border-radius:14px;scroll-snap-align:start;background:var(--ink)}
 .sec{position:relative;background:#0b0808;color:var(--card);padding:0}
 .sec img{display:block;width:100%;height:auto}
@@ -97,14 +99,14 @@ nav [aria-current=page]{color:var(--acc);font-weight:600}
 {
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
 const can=v=>tg?.isVersionAtLeast?.(v);
-if(can('6.9'))tg.setHeaderColor('#a3401f');
+if(can('6.9'))tg.setHeaderColor('#120e0c');
 if(can('6.1'))tg.setBackgroundColor('#f1e6d3');
 if(can('7.7'))tg.disableVerticalSwipes(); // прокрутка меню не закрывает приложение
 const buzz=()=>tg?.HapticFeedback?.selectionChanged();
 const $=s=>document.querySelector(s), V=$('#view');
 const BARS={
- adler:{n:'Адлер',adr:'Кирпичная улица, 2, корпус 3',map:'https://2gis.ru/sochi/firm/70000001035211361',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-2.jpg',640,960,'Барная стойка с кожаными стульями'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
- polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-2.jpg',640,960,'Длинная барная стойка и краны'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',map:'https://2gis.ru/sochi/firm/70000001067184650',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar'}};
+ adler:{n:'Адлер',adr:'Кирпичная улица, 2, корпус 3',map:'https://2gis.ru/sochi/firm/70000001035211361',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',hero:'Барная стойка в Адлере, лампы и гирлянды',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
+ polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',map:'https://2gis.ru/sochi/firm/70000001067184650',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar',hero:'Барная стойка в Красной Поляне под тёплыми лампами'}};
 // Меню лежит в menu.js
 const MENU={};
 for(const k in BARS){MENU[k]=[];for(const l of MENU_SRC[k].trim().split('\n')){
@@ -127,41 +129,17 @@ const save=()=>{try{localStorage.smena=JSON.stringify({bar:S.bar})}catch{}};
 const status=b=>{const h=now().h;return h<b.open?`Сейчас закрыто, откроемся сегодня в ${b.open}:00`:h<b.close?`Открыто до ${b.close}:00`:`Сейчас закрыто, откроемся завтра в ${b.open}:00`};
 const call=b=>'tel:'+b.tel.replace(/[ -]/g,'');
 const seg=()=>`<div class="seg" role="group" aria-label="Выберите бар">${Object.entries(BARS).map(([k,b])=>`<button data-bar="${k}" aria-pressed="${k===S.bar}">${b.n}</button>`).join('')}</div>`;
-const fir=(x,y,s)=>`<path d="M${x} ${y-s*2.6}l${s*.8} ${s*1.3}h-${s*.35}l${s*.75} ${s*1.3}h-${s*2.4}l${s*.75}-${s*1.3}h-${s*.35}z"/>`;
-const scene=()=>S.bar==='polyana'?`
- <circle cx="222" cy="92" r="21" fill="#fff1cf"/>
- <path d="M70 190l46-66 26 30 42-68 50 74 40-34v170H70z" fill="#c9803f"/>
- <path d="M184 86l-20 33 11-4 9 10 10-9 13 7z M116 124l-14 20 12-3 9 6 8-6z" fill="#fff8ea"/>
- <path d="M184 86l50 74-30 40-14-52z" fill="#a9622c" opacity=".55"/>
- <path d="M70 212q48-42 98-14t104-22v120H70z" fill="#8a4a22"/>
- <path d="M70 246q58-30 110-8t92-14v90H70z" fill="#4a2b18"/>
- <g fill="#2b1d14">${fir(112,252,13)}${fir(138,260,17)}${fir(212,254,16)}${fir(238,250,12)}</g>`:`
- <circle cx="172" cy="148" r="36" fill="#fff1cf"/>
- <path d="M70 156h202v140H70z" fill="#c26a2f"/>
- <path d="M140 164h64M150 175h44M158 186h28" stroke="#fff1cf" stroke-width="5" stroke-linecap="round"/>
- <path d="M70 200q17-11 34 0t34 0 34 0 34 0 34 0 34 0v100H70z" fill="#9b4a20"/>
- <path d="M70 226q17-11 34 0t34 0 34 0 34 0 34 0 34 0v80H70z" fill="#6d3218"/>
- <path d="M206 150l26 38h-26zM202 140v48h-24zM172 193h66q-8 15-20 15h-30q-12 0-16-15z" fill="#fff8ea"/>
- <path d="M206 150l26 38h-26z" fill="#ecd4ae"/>
- <path d="M70 256q60-26 112-6t90 0v60H70z" fill="#2b1d14"/>`;
-const pint=()=>`<svg viewBox="0 0 350 290" role="img" aria-label="Пинта пива, внутри которой ${S.bar==='polyana'?'горы Красной Поляны':'море в Адлере'}">
-<defs><clipPath id="c"><path d="M84 60h182q5 30 3 58-2 16-7 28l-12 116q-2 14-16 14H116q-14 0-16-14L88 146q-5-12-7-28-2-28 3-58z"/></clipPath><linearGradient id="g" x2="0" y2="1"><stop stop-color="#f7c667"/><stop offset="1" stop-color="#e09a3f"/></linearGradient></defs>
-<path d="M0 276h350" stroke="#7d2d13" stroke-width="3"/><ellipse cx="175" cy="278" rx="118" ry="9" fill="#7d2d13"/>
-<g clip-path="url(#c)"><path d="M70 50h210v240H70z" fill="url(#g)"/>${scene()}<path d="M97 70q-3 40 5 76l10 112" stroke="#fff" stroke-width="9" opacity=".38" stroke-linecap="round"/></g>
-<path d="M84 60h182q5 30 3 58-2 16-7 28l-12 116q-2 14-16 14H116q-14 0-16-14L88 146q-5-12-7-28-2-28 3-58z" fill="none" stroke="#fbf4e7" stroke-width="7" stroke-linejoin="round"/>
-<path d="M76 68q-18-6-13-23 5-15 22-12 5-20 28-18 13 2 19 11 12-20 36-17 20 3 25 18 14-14 33-5 11 6 11 16 20-3 28 11 7 17-10 22-8 3-15-1-3 22-15 22-11 0-13-20-19 9-36-1-14 12-31 3-3 34-18 34-14 0-14-34-19 8-37-6z" fill="#fff8ea"/>
-</svg>`;
 const evRow=e=>`<div class="ev"><div><b>${f(e.d,{day:'numeric'})}</b><small>${f(e.d,{month:'short'})}</small></div><div><h3>${e.t}</h3><small>${BARS[e.bar].n}, ${f(e.d,{weekday:'long'})}, ${e.h}</small><p style="font-size:15px;margin-top:4px">${e.p}</p><a class="txt" href="${call(BARS[e.bar])}">Позвонить и занять стол</a></div></div>`;
 const T={
 home(){const b=BARS[S.bar],late=MENU[S.bar][0];
- return`<div class="hero"><h1>Смена<br>обстановки</h1>${pint()}${seg()}</div>
- ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
- <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
+ return`<div class="hero"><img src="img/hero-${S.bar}.jpg" width="853" height="1280" alt="${b.hero}"><h1>Смена<br>обстановки</h1>${seg()}</div>
+  <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
  <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
  <a class="go" style="color:#fff;margin:0" href="${call(b)}">Позвонить и забронировать</a>
  <button class="go alt" data-tab="menu" style="margin-top:6px">Посмотреть меню</button>
  <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div>
  ${b.insta?'<p class="note">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}</section>
+ ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
  <section class="late"><h2 style="font-size:24px">${late.n}</h2><p style="margin-top:6px">С${late.sub.slice(1)}</p><div class="list">${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div><button class="go" data-late>Что в завтраках</button></section>
  <section class="sec"><img src="img/truemichelada.jpg" width="900" height="1017" loading="lazy" alt="Коктейль: томатная основа, перевёрнутая бутылка светлого пива, лайм и мини-кукуруза"><div><h2 style="font-size:24px">ТруМичелада</h2><p>Пикантный коктейль из секретного меню. Спросите у бармена.</p></div></section>
  ${EVENTS.length?`<section><h2>Ближайшее</h2><div class="list">${evRow(EVENTS[0])}</div><button class="txt" data-tab="events" style="margin-top:8px">Вся афиша</button></section>`:''}`},
@@ -177,7 +155,7 @@ booking(){return`<section><h2 style="font-size:26px">Забронировать 
 const pic=x=>x.img?`<img class="ph" src="img/${x.img}" width="900" height="628" alt="${x.n}">`:'';
 const groups=a=>a.map((g,i)=>`<div class="grp" id="g${i}"><h2>${g.n}</h2>${g.sub?`<p class="soft">${g.sub}</p>`:''}${pic(g)}${g.d.map(d=>`<div class="dish">${pic(d)}<div><h3>${d.n}${tags(d.m)}</h3>${d.p?`<i>${two(d.p)} ₽</i>`:''}</div>${d.v||d.t?`<p>${[two(d.v),d.t].filter(Boolean).join(' · ')}</p>`:''}${d.plus.map(x=>`<div class="plus"><span>+ ${x[0]}</span><i>${x[1]} ₽</i></div>`).join('')}</div>`).join('')}</div>`).join('');
 const norm=x=>x.toLowerCase().replace(/ё/g,'е');
-const NAV=[['home','Бар','M6 3h12q1 4-.6 7L16 21H8L6.600 10Q5 7 6 3zM6 8h12'],['menu','Меню','M5 4h14v16H5zM9 9h6M9 13h6'],['events','Афиша','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['booking','Бронь','M4 9h16M7 9v11M17 9v11M9 5h6']].filter(n=>n[0]!=='events'||EVENTS.length); // вкладка «Афиша» видна, когда есть события
+const NAV=[['home','Бар','M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6'],['menu','Меню','M5 4h14v16H5zM9 9h6M9 13h6'],['events','Афиша','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['booking','Бронь','M4 9h16M7 9v11M17 9v11M9 5h6']].filter(n=>n[0]!=='events'||EVENTS.length); // вкладка «Афиша» видна, когда есть события
 const draw=keep=>{const y=V.scrollTop;V.innerHTML=T[S.tab]();V.scrollTop=keep?y:0;
  $('#nav').innerHTML=NAV.map(([k,l,d])=>`<button data-tab="${k}" ${k===S.tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('');
  S.tab==='home'?tg?.BackButton?.hide():tg?.BackButton?.show()};
