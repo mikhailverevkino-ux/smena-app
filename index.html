@@ -37,10 +37,10 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .go.alt{background:none;border:1.5px solid var(--ink);color:var(--ink)}
 .go:disabled{background:#d8c7ac;color:#5f4d3c;cursor:default}
 .late{background:#e3a64f}
-.late .list{border-color:rgba(43,29,20,.35);margin-bottom:16px}
+.late .list{border-color:rgba(43,29,20,.35)}
+.late .dish:last-child{border:0;padding-bottom:0}
 .late .dish{border-color:rgba(43,29,20,.35)}
 .late .dish i{color:var(--ink)}
-.late .go{background:var(--ink)}
 .place{display:grid;gap:4px}
 .place a{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center;margin-right:22px}
 .list{border-top:1px solid var(--line);margin-top:14px}
@@ -80,6 +80,7 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .tick{background:var(--card);border-radius:18px;padding:20px;margin-top:16px}
 .tick .num{font:600 27px/1.2 Oswald,sans-serif;margin:12px 0}
 .tick .two{display:flex;gap:24px;margin-top:6px}
+.place a.go{display:grid;min-height:54px;margin-right:0}
 a.go{display:grid;place-items:center;text-decoration:none}
 .txt{color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--tg-safe-area-inset-bottom,0px)}
@@ -135,12 +136,12 @@ home(){const b=BARS[S.bar],late=MENU[S.bar][0];
  return`<div class="hero"><img src="img/hero-${S.bar}.jpg" width="853" height="1280" alt="${b.hero}"><h1>Смена<br>обстановки</h1>${seg()}</div>
   <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
  <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
- <a class="go" style="color:#fff;margin:0" href="${call(b)}">Позвонить и забронировать</a>
- <button class="go alt" data-tab="menu" style="margin-top:6px">Посмотреть меню</button>
+ <button class="go" data-tab="menu">Посмотреть меню</button>
+ <a class="go alt" style="margin-top:6px" href="${call(b)}">Позвонить и забронировать</a>
  <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div>
  ${b.insta?'<p class="note">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}</section>
  ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
- <section class="late"><h2 style="font-size:24px">${late.n}</h2><p style="margin-top:6px">С${late.sub.slice(1)}</p><div class="list">${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div><button class="go" data-late>Что в завтраках</button></section>
+ <section class="late"><h2 style="font-size:24px">${late.n}</h2><p style="margin-top:6px">С${late.sub.slice(1)}</p><div class="list">${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div></section>
  <section class="sec"><img src="img/truemichelada.jpg" width="900" height="1017" loading="lazy" alt="Коктейль: томатная основа, перевёрнутая бутылка светлого пива, лайм и мини-кукуруза"><div><h2 style="font-size:24px">ТруМичелада</h2><p>Пикантный коктейль из секретного меню. Спросите у бармена.</p></div></section>
  ${EVENTS.length?`<section><h2>Ближайшее</h2><div class="list">${evRow(EVENTS[0])}</div><button class="txt" data-tab="events" style="margin-top:8px">Вся афиша</button></section>`:''}`},
 menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
@@ -166,7 +167,6 @@ document.addEventListener('click',e=>{
  if(a&&tg?.initData){e.preventDefault();a.href.startsWith('https://t.me/')?tg.openTelegramLink(a.href):tg.openLink(a.href);return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){buzz();go(d.tab)}
- else if('late'in d){S.part='кухня';buzz();go('menu')}
  else if(d.bar){S.bar=d.bar;buzz();save();draw(S.tab==='home');V.querySelector(`[data-bar=${d.bar}]`).focus({preventScroll:true})}
  else if(d.part){S.part=d.part;buzz();const y=Math.min(V.scrollTop,V.querySelector('.pick').offsetHeight);draw();V.scrollTop=y;V.querySelector(`[data-part=${d.part}]`).focus({preventScroll:true})}
  else if(d.grp)$('#g'+d.grp).scrollIntoView();
