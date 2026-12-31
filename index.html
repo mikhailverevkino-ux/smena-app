@@ -110,8 +110,8 @@ if(can('7.7'))tg.disableVerticalSwipes(); // прокрутка меню не з
 const buzz=()=>tg?.HapticFeedback?.selectionChanged();
 const $=s=>document.querySelector(s), V=$('#view');
 const BARS={
- adler:{n:'Адлер',adr:'Кирпичная улица, 2к3',map:'https://2gis.ru/sochi/firm/70000001035211361',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',hero:'Барная стойка в Адлере, лампы и гирлянды',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
- polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',map:'https://2gis.ru/sochi/firm/70000001067184650',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar',hero:'Барная стойка в Красной Поляне под тёплыми лампами'}};
+ adler:{n:'Адлер',adr:'Кирпичная улица, 2к3',map:'https://yandex.ru/maps/org/smena_obstanovki/87852854364/',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',hero:'Барная стойка в Адлере, лампы и гирлянды',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
+ polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',map:'https://yandex.ru/maps/org/smena_obstanovki/121296879569/',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar',hero:'Барная стойка в Красной Поляне под тёплыми лампами'}};
 // Меню лежит в menu.js
 const MENU={};
 for(const k in BARS){MENU[k]=[];for(const l of MENU_SRC[k].trim().split('\n')){
