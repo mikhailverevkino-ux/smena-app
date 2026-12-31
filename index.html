@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Смена Обстановки</title>
 <script>
-{const V='0190c6fc06';let busy=0;
+{const V='aa637b6a1f';let busy=0;
 const check=async()=>{if(busy||document.hidden)return;busy=1;
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),n=r.ok?(await r.text()).trim():V;
   if(/^[0-9a-f]{10}$/.test(n)&&n!==V&&!location.search.includes(n)){location.replace(location.pathname+'?v='+n+location.hash);return}}catch{}
@@ -73,13 +73,14 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .late .dish{padding:8px 0}
 .late .dish:last-child{border:0}
 .late h3,.late .dish i{font-size:15px}
-.sec{padding:28px 18px 0;text-align:center}
-.sec img{display:block;width:128px;height:150px;object-fit:cover;border-radius:14px;margin:0 auto}
+.sec{display:flex;align-items:center;gap:18px;padding:28px 18px 0}
+.sec img{display:block;width:128px;height:150px;object-fit:cover;border-radius:14px;flex:none}
 .small{min-height:44px;font-size:14px;font-weight:600;padding:0}
 .small span{display:inline-block;padding:4px 14px;border:1px solid rgba(43,29,20,.45);border-radius:16px}
 .card img{display:block;width:100%;height:auto}
 .talk{padding:18px 18px 20px;text-align:center}
-.talk a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--soft)}
+.talk a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--soft);text-decoration:none}
+.talk a span{padding:4px 14px;border:1px solid rgba(43,29,20,.3);border-radius:16px}
 .dark{background:#0b0808;color:var(--card);min-height:100%}
 .dark .back{min-height:44px;font-weight:600;margin-bottom:6px}
 .card{margin-top:22px}.card img{border-radius:16px;margin-bottom:14px}.card p{margin-top:4px;color:#d9cdbb}
@@ -111,7 +112,7 @@ nav [aria-current=page]{color:var(--acc);font-weight:600}
 <main id="view" tabindex="-1" style="outline:0"></main>
 <nav id="nav" aria-label="Разделы"></nav>
 </div>
-<script src="menu.js?v=0190c6fc06"></script>
+<script src="menu.js?v=aa637b6a1f"></script>
 <script>
 {
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
@@ -149,21 +150,22 @@ const seg=()=>`<div class="seg" role="group" aria-label="Выберите бар
 const evRow=e=>`<div class="ev"><div><b>${f(e.d,{day:'numeric'})}</b><small>${f(e.d,{month:'short'})}</small></div><div><h3>${e.t}</h3><small>${BARS[e.bar].n}, ${f(e.d,{weekday:'long'})}, ${e.h}</small><p style="font-size:15px;margin-top:4px">${e.p}</p><a class="txt" href="${call(BARS[e.bar])}">Позвонить и занять стол</a></div></div>`;
 const T={
 home(){const b=BARS[S.bar],late=MENU[S.bar][0];
- return`<div class="hero"><img src="img/hero-${S.bar}.jpg?v=0190c6fc06" width="853" height="1280" alt="${b.hero}"><h1>Смена<br>обстановки</h1>${seg()}</div>
+ return`<div class="hero"><img src="img/hero-${S.bar}.jpg?v=aa637b6a1f" width="853" height="1280" alt="${b.hero}"><h1>Смена<br>обстановки</h1>${seg()}</div>
   <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
  <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
  <button class="go" data-tab="menu">Посмотреть меню</button>
  <a class="go alt" style="margin-top:6px" href="${call(b)}">Позвонить и забронировать</a>
  <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div></section>
- ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}?v=0190c6fc06" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
+ ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}?v=aa637b6a1f" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
  <section class="late"><header><h2>${late.n}</h2><span class="soft">${late.sub}</span></header><div>${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div></section>
- <section class="sec"><img src="img/secret.jpg?v=0190c6fc06" width="682" height="800" loading="lazy" alt="Иллюстрация: два коктейля с перевёрнутыми бутылками и два мини-бургера на столе бара"><button class="small" data-tab="secret"><span>Сикрет меню</span></button></section>
- <section class="talk"><p class="note">Между нами: прямая связь с владельцами баров</p><a href="https://t.me/smena_obstanovki_suggest_bot" target="_blank" rel="noopener">Написать владельцам</a></section>
+ <section class="sec"><img src="img/secret.jpg?v=aa637b6a1f" width="682" height="800" loading="lazy" alt="Иллюстрация: два коктейля с перевёрнутыми бутылками и два мини-бургера на столе бара"><button class="small" data-tab="secret"><span>Сикрет меню</span></button></section>
+ <section class="talk"><p class="note">Между нами: прямая связь с владельцами баров</p><a href="https://t.me/smena_obstanovki_suggest_bot" target="_blank" rel="noopener"><span>Написать владельцам</span></a></section>
  ${b.insta?'<p class="foot">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}
  ${EVENTS.length?`<section><h2>Ближайшее</h2><div class="list">${evRow(EVENTS[0])}</div><button class="txt" data-tab="events" style="margin-top:8px">Вся афиша</button></section>`:''}`},
 secret(){return`<section class="dark"><button class="back" data-tab="home">← Назад</button><h2 style="font-size:28px">Сикрет меню</h2><p style="margin-top:8px">Этого нет в обычном меню. Состав и цены подскажет бармен.</p>
- <div class="card"><img src="img/truemichelada.jpg?v=0190c6fc06" width="900" height="1017" alt="Коктейль с томатной основой, перевёрнутой бутылкой светлого пива, лаймом и мини-кукурузой"><h2>ТруМичелада</h2><p>Пикантный коктейль</p></div>
- <div class="card"><img src="img/sidorini.jpg?v=0190c6fc06" width="640" height="860" loading="lazy" alt="Иллюстрация: розовый коктейль с перевёрнутой бутылкой, шоколадом и сердечком"><h2>Сидорини</h2><p>Сладкий коктейль</p></div></section>`},
+ <div class="card"><img src="img/truemichelada.jpg?v=aa637b6a1f" width="900" height="1017" alt="Коктейль с томатной основой, перевёрнутой бутылкой светлого пива, лаймом и мини-кукурузой"><h2>ТруМичелада</h2><p>Пикантный коктейль</p></div>
+ <div class="card"><img src="img/sidorini.jpg?v=aa637b6a1f" width="640" height="860" loading="lazy" alt="Иллюстрация: розовый коктейль с перевёрнутой бутылкой, шоколадом и сердечком"><h2>Сидорини</h2><p>Сладкий коктейль</p></div>
+ <div class="card"><img src="img/sliders.jpg?v=aa637b6a1f" width="870" height="480" loading="lazy" alt="Иллюстрация: два слайдера с сыром на белой тарелке"><h2>Слайдеры</h2><p>Мини-бургеры</p></div></section>`},
 menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
  return`<div class="pick">${seg()}</div>
  <div class="top"><div class="row"><input id="q" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"><div class="part" role="group" aria-label="Часть меню">${['кухня','бар'].map(x=>`<button data-part="${x}" aria-pressed="${x===S.part}">${x==='бар'?'Бар':'Кухня'}</button>`).join('')}</div></div>
@@ -173,7 +175,7 @@ menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
 events(){return`<section><h2 style="font-size:26px">Афиша</h2><div class="list">${EVENTS.map(e=>evRow(e)).join('')}</div></section>`},
 booking(){return`<section><h2 style="font-size:26px">Забронировать стол</h2><p style="margin-top:8px">Бронируем по телефону. Скажите день, время и сколько вас будет.</p>
  ${Object.entries(BARS).map(([k,b])=>`<div class="tick"><h3>${b.n}</h3><p class="soft">${b.adr}</p><p class="num">${b.tel}</p><p style="margin-bottom:14px">${status(b)}</p><a class="go" href="${call(b)}">Позвонить</a><div class="two"><button class="txt" data-copy="${b.tel}">Скопировать номер</button><a class="txt" href="${b.map}" target="_blank" rel="noopener">На карте</a></div></div>`).join('')}</section>`}};
-const pic=x=>x.img?`<img class="ph" src="img/${x.img}?v=0190c6fc06" width="900" height="628" alt="${x.n}">`:'';
+const pic=x=>x.img?`<img class="ph" src="img/${x.img}?v=aa637b6a1f" width="900" height="628" alt="${x.n}">`:'';
 const groups=a=>a.map((g,i)=>`<div class="grp" id="g${i}"><h2>${g.n}</h2>${g.sub?`<p class="soft">${g.sub}</p>`:''}${pic(g)}${g.d.map(d=>`<div class="dish">${pic(d)}<div><h3>${d.n}${tags(d.m)}</h3>${d.p?`<i>${two(d.p)} ₽</i>`:''}</div>${d.v||d.t?`<p>${[two(d.v),d.t].filter(Boolean).join(' · ')}</p>`:''}${d.plus.map(x=>`<div class="plus"><span>+ ${x[0]}</span><i>${x[1]} ₽</i></div>`).join('')}</div>`).join('')}</div>`).join('');
 const norm=x=>x.toLowerCase().replace(/ё/g,'е');
 const NAV=[['home','Бар','M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6'],['menu','Меню','M5 4h14v16H5zM9 9h6M9 13h6'],['events','Афиша','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['booking','Бронь','M4 9h16M7 9v11M17 9v11M9 5h6']].filter(n=>n[0]!=='events'||EVENTS.length); // вкладка «Афиша» видна, когда есть события
