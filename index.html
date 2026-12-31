@@ -68,6 +68,7 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .sec img{display:block;width:100%;height:auto}
 .sec div{padding:0 18px 26px;margin-top:-8px;position:relative}
 .sec p{margin-top:8px}
+.foot{background:#0b0808;color:#94877b;font-size:11px;line-height:1.4;padding:0 18px 16px}
 .tag{font:600 13px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--acc);border:1.5px solid var(--acc);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .tag.hot{border:0;padding:0;color:#b02a18}
 .row{display:grid;grid-template-columns:1fr auto;gap:10px}
@@ -138,11 +139,11 @@ home(){const b=BARS[S.bar],late=MENU[S.bar][0];
  <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
  <button class="go" data-tab="menu">Посмотреть меню</button>
  <a class="go alt" style="margin-top:6px" href="${call(b)}">Позвонить и забронировать</a>
- <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div>
- ${b.insta?'<p class="note">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}</section>
+ <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div></section>
  ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
  <section class="late"><h2 style="font-size:24px">${late.n}</h2><p style="margin-top:6px">С${late.sub.slice(1)}</p><div class="list">${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div></section>
  <section class="sec"><img src="img/truemichelada.jpg" width="900" height="1017" loading="lazy" alt="Коктейль: томатная основа, перевёрнутая бутылка светлого пива, лайм и мини-кукуруза"><div><h2 style="font-size:24px">ТруМичелада</h2><p>Пикантный коктейль из секретного меню. Спросите у бармена.</p></div></section>
+ ${b.insta?'<p class="foot">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}
  ${EVENTS.length?`<section><h2>Ближайшее</h2><div class="list">${evRow(EVENTS[0])}</div><button class="txt" data-tab="events" style="margin-top:8px">Вся афиша</button></section>`:''}`},
 menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
  return`<div class="pick">${seg()}</div>
