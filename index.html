@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Смена Обстановки</title>
 <script>
-{const V='1f039e85a4';let busy=0;
+{const V='8ba6469c82';let busy=0;
 const check=async()=>{if(busy||document.hidden)return;busy=1;
  try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),n=r.ok?(await r.text()).trim():V;
   if(/^[0-9a-f]{10}$/.test(n)&&n!==V&&!location.search.includes(n)){location.replace(location.pathname+'?v='+n+location.hash);return}}catch{}
@@ -85,6 +85,9 @@ h3{font:500 18px/1.25 Oswald,sans-serif;letter-spacing:.03em;text-transform:uppe
 .dark .back{min-height:44px;font-weight:600;margin-bottom:6px}
 .card{margin-top:22px}.card img{border-radius:16px;margin-bottom:14px}.card p{margin-top:4px;color:#d9cdbb}
 .card h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.card h2 b{font:600 20px Oswald,sans-serif;color:#f0b65a;white-space:nowrap}
+#call{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;background:rgba(18,14,12,.55)}#call[hidden]{display:none}
+#call>div{width:100%;padding:22px 18px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-radius:20px 20px 0 0;text-align:center}
+#call b{display:block;margin:4px 0;font:600 28px Oswald,sans-serif;-webkit-user-select:text;user-select:text}#call .go{width:100%;margin-top:14px;font-size:15px}
 .foot{color:var(--soft);text-align:center;font-size:11px;line-height:1.4;padding:0 18px 16px}
 .tag{font:600 13px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--acc);border:1.5px solid var(--acc);border-radius:6px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .tag.hot{border:0;padding:0;color:#b02a18}
@@ -112,8 +115,9 @@ nav [aria-current=page]{color:var(--acc);font-weight:600}
 <div id="app">
 <main id="view" tabindex="-1" style="outline:0"></main>
 <nav id="nav" aria-label="Разделы"></nav>
+<div id="call" hidden></div>
 </div>
-<script src="menu.js?v=1f039e85a4"></script>
+<script src="menu.js?v=8ba6469c82"></script>
 <script>
 {
 const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
@@ -146,27 +150,29 @@ let S={tab:'home',bar:'adler',part:'кухня'};
 try{const o=JSON.parse(localStorage.smena||'{}');if(BARS[o.bar])S.bar=o.bar}catch{}
 const save=()=>{try{localStorage.smena=JSON.stringify({bar:S.bar})}catch{}};
 const status=b=>{const h=now().h;return h<b.open?`Сейчас закрыто, откроемся сегодня в ${b.open}:00`:h<b.close?`Открыто до ${b.close}:00`:`Сейчас закрыто, откроемся завтра в ${b.open}:00`};
-const call=b=>'tel:'+b.tel.replace(/[ -]/g,'');
+// Встроенный браузер Telegram на айфоне не звонит по обычной ссылке tel:, а через новое окно передаёт её телефону.
+const call=b=>`href="tel:${b.tel.replace(/[ -]/g,'')}" data-call="${Object.keys(BARS).find(k=>BARS[k]===b)}"${tg?.initData&&tg.platform!=='android'?' target="_blank"':''}`;
+const copy=t=>navigator.clipboard?.writeText(t)??Promise.reject();
 const seg=()=>`<div class="seg" role="group" aria-label="Выберите бар">${Object.entries(BARS).map(([k,b])=>`<button data-bar="${k}" aria-pressed="${k===S.bar}">${b.n}</button>`).join('')}</div>`;
-const evRow=e=>`<div class="ev"><div><b>${f(e.d,{day:'numeric'})}</b><small>${f(e.d,{month:'short'})}</small></div><div><h3>${e.t}</h3><small>${BARS[e.bar].n}, ${f(e.d,{weekday:'long'})}, ${e.h}</small><p style="font-size:15px;margin-top:4px">${e.p}</p><a class="txt" href="${call(BARS[e.bar])}">Позвонить и занять стол</a></div></div>`;
+const evRow=e=>`<div class="ev"><div><b>${f(e.d,{day:'numeric'})}</b><small>${f(e.d,{month:'short'})}</small></div><div><h3>${e.t}</h3><small>${BARS[e.bar].n}, ${f(e.d,{weekday:'long'})}, ${e.h}</small><p style="font-size:15px;margin-top:4px">${e.p}</p><a class="txt" ${call(BARS[e.bar])}>Позвонить и занять стол</a></div></div>`;
 const T={
 home(){const b=BARS[S.bar],late=MENU[S.bar][0];
- return`<div class="hero"><img src="img/hero-${S.bar}.jpg?v=1f039e85a4" width="853" height="1280" alt="${b.hero}"><h1><img src="img/logo.svg?v=1f039e85a4" width="281" height="107" alt="Смена Обстановки"></h1>${seg()}</div>
+ return`<div class="hero"><img src="img/hero-${S.bar}.jpg?v=8ba6469c82" width="853" height="1280" alt="${b.hero}"><h1><img src="img/logo.svg?v=8ba6469c82" width="281" height="107" alt="Смена Обстановки"></h1>${seg()}</div>
   <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
- <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
+ <div><a ${call(b)}>${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
  <button class="go" data-tab="menu">Посмотреть меню</button>
- <a class="go alt" style="margin-top:6px" href="${call(b)}">Позвонить и забронировать</a>
+ <a class="go alt" style="margin-top:6px" ${call(b)}>Позвонить и забронировать</a>
  <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div></section>
- ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}?v=1f039e85a4" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
+ ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}?v=8ba6469c82" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
  <section class="late"><header><h2>${late.n}</h2><span class="soft">${late.sub}</span></header><div>${late.d.map(d=>`<div class="dish"><div><h3>${d.n}</h3><i>${d.p} ₽</i></div></div>`).join('')}</div></section>
- <section class="sec"><button data-tab="secret"><span>Сикрет меню</span><img src="img/secret.jpg?v=1f039e85a4" width="682" height="800" loading="lazy" alt=""></button></section>
+ <section class="sec"><button data-tab="secret"><span>Сикрет меню</span><img src="img/secret.jpg?v=8ba6469c82" width="682" height="800" loading="lazy" alt=""></button></section>
  <section class="talk"><p class="note">Между нами: прямая связь с владельцами баров</p><a href="https://t.me/smena_obstanovki_suggest_bot" target="_blank" rel="noopener"><span>Написать владельцам</span></a></section>
  ${b.insta?'<p class="foot">* Принадлежит Meta Platforms Inc., признанной экстремистской организацией; её деятельность в России запрещена.</p>':''}
  ${EVENTS.length?`<section><h2>Ближайшее</h2><div class="list">${evRow(EVENTS[0])}</div><button class="txt" data-tab="events" style="margin-top:8px">Вся афиша</button></section>`:''}`},
 secret(){return`<section class="dark"><button class="back" data-tab="home">← Назад</button><h2 style="font-size:28px">Сикрет меню</h2><p style="margin-top:8px">Этого нет в обычном меню. Состав подскажет бармен.</p>
- <div class="card"><img src="img/truemichelada.jpg?v=1f039e85a4" width="900" height="1017" alt="Коктейль с томатной основой, перевёрнутой бутылкой светлого пива, лаймом и мини-кукурузой"><h2><span>ТруМичелада</span><b>690 ₽</b></h2><p>Пикантный коктейль</p></div>
- <div class="card"><img src="img/sidorini.jpg?v=1f039e85a4" width="533" height="600" loading="lazy" alt="Коктейль Сидорини: бокал с красной сахарной каймой, ягодами на шпажке и перевёрнутой бутылкой сидра"><h2><span>Сидорини</span><b>690 ₽</b></h2><p>Сладкий коктейль</p></div>
- <div class="card"><img src="img/sliders.jpg?v=1f039e85a4" width="513" height="300" loading="lazy" alt="Два слайдера с котлетой и расплавленным сыром на белой тарелке"><h2><span>Слайдеры</span><b>690 ₽</b></h2><p>Мини-бургеры</p></div></section>`},
+ <div class="card"><img src="img/truemichelada.jpg?v=8ba6469c82" width="900" height="1017" alt="Коктейль с томатной основой, перевёрнутой бутылкой светлого пива, лаймом и мини-кукурузой"><h2><span>ТруМичелада</span><b>690 ₽</b></h2><p>Пикантный коктейль</p></div>
+ <div class="card"><img src="img/sidorini.jpg?v=8ba6469c82" width="533" height="600" loading="lazy" alt="Коктейль Сидорини: бокал с красной сахарной каймой, ягодами на шпажке и перевёрнутой бутылкой сидра"><h2><span>Сидорини</span><b>690 ₽</b></h2><p>Сладкий коктейль</p></div>
+ <div class="card"><img src="img/sliders.jpg?v=8ba6469c82" width="513" height="300" loading="lazy" alt="Два слайдера с котлетой и расплавленным сыром на белой тарелке"><h2><span>Слайдеры</span><b>690 ₽</b></h2><p>Мини-бургеры</p></div></section>`},
 menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
  return`<div class="pick">${seg()}</div>
  <div class="top"><div class="row"><input id="q" type="search" placeholder="Найти в меню" aria-label="Поиск по меню"><div class="part" role="group" aria-label="Часть меню">${['кухня','бар'].map(x=>`<button data-part="${x}" aria-pressed="${x===S.part}">${x==='бар'?'Бар':'Кухня'}</button>`).join('')}</div></div>
@@ -175,8 +181,8 @@ menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
  <p class="note" style="padding:20px 18px 28px">Если у вас есть пищевая аллергия или непереносимость продуктов, предупредите нас об этом заранее.${S.part==='бар'?' Алкоголь подаём только гостям старше 18 лет.':''}</p>`},
 events(){return`<section><h2 style="font-size:26px">Афиша</h2><div class="list">${EVENTS.map(e=>evRow(e)).join('')}</div></section>`},
 booking(){return`<section><h2 style="font-size:26px">Забронировать стол</h2><p style="margin-top:8px">Бронируем по телефону. Скажите день, время и сколько вас будет.</p>
- ${Object.entries(BARS).map(([k,b])=>`<div class="tick"><h3>${b.n}</h3><p class="soft">${b.adr}</p><p class="num">${b.tel}</p><p style="margin-bottom:14px">${status(b)}</p><a class="go" href="${call(b)}">Позвонить</a><div class="two"><button class="txt" data-copy="${b.tel}">Скопировать номер</button><a class="txt" href="${b.map}" target="_blank" rel="noopener">На карте</a></div></div>`).join('')}</section>`}};
-const pic=x=>x.img?`<img class="ph" src="img/${x.img}?v=1f039e85a4" width="900" height="628" alt="${x.n}">`:'';
+ ${Object.entries(BARS).map(([k,b])=>`<div class="tick"><h3>${b.n}</h3><p class="soft">${b.adr}</p><p class="num">${b.tel}</p><p style="margin-bottom:14px">${status(b)}</p><a class="go" ${call(b)}>Позвонить</a><div class="two"><button class="txt" data-copy="${b.tel}">Скопировать номер</button><a class="txt" href="${b.map}" target="_blank" rel="noopener">На карте</a></div></div>`).join('')}</section>`}};
+const pic=x=>x.img?`<img class="ph" src="img/${x.img}?v=8ba6469c82" width="900" height="628" alt="${x.n}">`:'';
 const groups=a=>a.map((g,i)=>`<div class="grp" id="g${i}"><h2>${g.n}</h2>${g.sub?`<p class="soft">${g.sub}</p>`:''}${pic(g)}${g.d.map(d=>`<div class="dish">${pic(d)}<div><h3>${d.n}${tags(d.m)}</h3>${d.p?`<i>${two(d.p)} ₽</i>`:''}</div>${d.v||d.t?`<p>${[two(d.v),d.t].filter(Boolean).join(' · ')}</p>`:''}${d.plus.map(x=>`<div class="plus"><span>+ ${x[0]}</span><i>${x[1]} ₽</i></div>`).join('')}</div>`).join('')}</div>`).join('');
 const norm=x=>x.toLowerCase().replace(/ё/g,'е');
 const NAV=[['home','Бар','M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6'],['menu','Меню','M5 4h14v16H5zM9 9h6M9 13h6'],['events','Афиша','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['booking','Бронь','M4 9h16M7 9v11M17 9v11M9 5h6']].filter(n=>n[0]!=='events'||EVENTS.length); // вкладка «Афиша» видна, когда есть события
@@ -185,7 +191,14 @@ const draw=keep=>{const y=V.scrollTop;V.innerHTML=T[S.tab]();V.scrollTop=keep?y:
  S.tab==='home'?tg?.BackButton?.hide():tg?.BackButton?.show()};
 const go=t=>{S.tab=t;try{history.replaceState(null,'','#'+t)}catch{}draw()};
 tg?.BackButton?.onClick(()=>go('home'));
+// Номер виден и скопирован при любом исходе; запасной звонок идёт через обычный браузер.
+const callBox=k=>{const b=BARS[k],x=$('#call');buzz();
+ x.innerHTML=`<div role="dialog" aria-label="Звонок в бар"><p>${b.n}</p><b>${b.tel}</b><p class="soft" id="cs">&nbsp;</p><button class="go" data-ext="${k}">Позвонить через браузер</button><button class="txt" data-close>Закрыть</button></div>`;x.hidden=false;
+ copy(b.tel).then(()=>'Номер скопирован',()=>'Нажмите на номер и удерживайте, чтобы скопировать').then(t=>{$('#cs').textContent=t})};
 document.addEventListener('click',e=>{
+ if(e.target.id==='call'||e.target.closest('[data-close]')){$('#call').hidden=true;return}
+ const x=e.target.closest('[data-ext]');if(x){tg.openLink(new URL('call.html?b='+x.dataset.ext,location.href).href);return}
+ const c=e.target.closest('a[data-call]');if(c){if(tg?.initData)callBox(c.dataset.call);return}
  const a=e.target.closest('a[target]');
  if(a&&tg?.initData){e.preventDefault();a.href.startsWith('https://t.me/')?tg.openTelegramLink(a.href):tg.openLink(a.href);return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -193,7 +206,7 @@ document.addEventListener('click',e=>{
  else if(d.bar){S.bar=d.bar;buzz();save();draw(S.tab==='home');V.querySelector(`[data-bar=${d.bar}]`).focus({preventScroll:true})}
  else if(d.part){S.part=d.part;buzz();const y=Math.min(V.scrollTop,V.querySelector('.pick').offsetHeight);draw();V.scrollTop=y;V.querySelector(`[data-part=${d.part}]`).focus({preventScroll:true})}
  else if(d.grp)$('#g'+d.grp).scrollIntoView();
- else if(d.copy)navigator.clipboard?.writeText(d.copy).then(()=>{b.textContent='Номер скопирован'},()=>{b.textContent='Не вышло, выделите номер'});
+ else if(d.copy)copy(d.copy).then(()=>{b.textContent='Номер скопирован'},()=>{b.textContent='Не вышло, выделите номер'});
 });
 V.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=norm(e.target.value.trim()),M=MENU[S.bar];
  $('#chips').hidden=!!q;const ph=V.querySelector('.pick').offsetHeight;if(V.scrollTop>ph)V.scrollTop=ph;

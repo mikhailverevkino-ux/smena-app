@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no">
+<title>Позвонить в бар</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#f1e6d3;color:#2b1d14;font:17px/1.4 -apple-system,system-ui,sans-serif;text-align:center}
+p{margin:0}b{font-size:28px}a{margin-top:16px;padding:16px 44px;border-radius:14px;background:#a3401f;color:#fbf4e7;font-weight:600;text-decoration:none}</style></head>
+<body><p id="n"></p><b id="t"></b><a id="a">Позвонить</a>
+<script>
+// Запасная страница: открывается в обычном браузере телефона и начинает звонок. Номера те же, что в index.html.
+const B={adler:['Адлер','+7 995 110-22-23'],polyana:['Красная Поляна','+7 995 110-22-25']},b=B[new URLSearchParams(location.search).get('b')]||B.adler;
+n.textContent='Смена Обстановки, '+b[0];t.textContent=b[1];a.href='tel:'+b[1].replace(/[ -]/g,'');addEventListener('load',()=>setTimeout(()=>{location.href=a.href},300));
+</script></body></html>
