@@ -103,8 +103,8 @@ if(can('7.7'))tg.disableVerticalSwipes(); // прокрутка меню не з
 const buzz=()=>tg?.HapticFeedback?.selectionChanged();
 const $=s=>document.querySelector(s), V=$('#view');
 const BARS={
- adler:{n:'Адлер',adr:'Кирпичная улица, 2 к3',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-2.jpg',640,960,'Барная стойка с кожаными стульями'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
- polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-2.jpg',640,960,'Длинная барная стойка и краны'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar'}};
+ adler:{n:'Адлер',adr:'Кирпичная улица, 2, корпус 3',map:'https://2gis.ru/sochi/firm/70000001035211361',tel:'+7 995 110-22-23',open:11,close:23,insta:'smob.bar',pics:[['adler-1.jpg',1100,733,'Зал бара в Адлере: длинная стойка, кикер и гирлянды'],['adler-2.jpg',640,960,'Барная стойка с кожаными стульями'],['adler-3.jpg',640,960,'Стойка и диваны в глубине зала']]},
+ polyana:{n:'Красная Поляна',pics:[['polyana-1.jpg',1000,625,'Фасад бара в Красной Поляне вечером, в гирляндах'],['polyana-2.jpg',640,960,'Длинная барная стойка и краны'],['polyana-3.jpg',640,960,'Места у окна с видом на склон'],['polyana-4.jpg',640,960,'Стол у камина и холодильник с крафтом']],adr:'улица Турчинского, 67Б',map:'https://2gis.ru/sochi/firm/70000001067184650',tel:'+7 995 110-22-25',open:11,close:23,insta:'2smob.bar'}};
 // Меню лежит в menu.js
 const MENU={};
 for(const k in BARS){MENU[k]=[];for(const l of MENU_SRC[k].trim().split('\n')){
@@ -126,7 +126,6 @@ try{const o=JSON.parse(localStorage.smena||'{}');if(BARS[o.bar])S.bar=o.bar}catc
 const save=()=>{try{localStorage.smena=JSON.stringify({bar:S.bar})}catch{}};
 const status=b=>{const h=now().h;return h<b.open?`Сейчас закрыто, откроемся сегодня в ${b.open}:00`:h<b.close?`Открыто до ${b.close}:00`:`Сейчас закрыто, откроемся завтра в ${b.open}:00`};
 const call=b=>'tel:'+b.tel.replace(/[ -]/g,'');
-const map=k=>'https://yandex.ru/maps/?text='+encodeURIComponent('Смена обстановки '+(k==='adler'?'Сочи ':'')+BARS[k].n+' '+BARS[k].adr);
 const seg=()=>`<div class="seg" role="group" aria-label="Выберите бар">${Object.entries(BARS).map(([k,b])=>`<button data-bar="${k}" aria-pressed="${k===S.bar}">${b.n}</button>`).join('')}</div>`;
 const fir=(x,y,s)=>`<path d="M${x} ${y-s*2.6}l${s*.8} ${s*1.3}h-${s*.35}l${s*.75} ${s*1.3}h-${s*2.4}l${s*.75}-${s*1.3}h-${s*.35}z"/>`;
 const scene=()=>S.bar==='polyana'?`
@@ -158,7 +157,7 @@ home(){const b=BARS[S.bar],late=MENU[S.bar][0];
  return`<div class="hero"><h1>Смена<br>обстановки</h1>${pint()}${seg()}</div>
  ${b.pics.length?`<div class="gal" tabindex="0" role="region" aria-label="Фото бара">${b.pics.map(x=>`<img src="img/${x[0]}" width="${x[1]}" height="${x[2]}" alt="${x[3]}">`).join('')}</div>`:''}
  <section class="place"><h2>${status(b)}</h2><p>${b.adr}</p><p class="soft">Обычно с ${b.open}:00 до ${b.close}:00</p>
- <div><a href="${call(b)}">${b.tel}</a><a href="${map(S.bar)}" target="_blank" rel="noopener">На карте</a></div>
+ <div><a href="${call(b)}">${b.tel}</a><a href="${b.map}" target="_blank" rel="noopener">На карте</a></div>
  <a class="go" style="color:#fff;margin:0" href="${call(b)}">Позвонить и забронировать</a>
  <button class="go alt" data-tab="menu" style="margin-top:6px">Посмотреть меню</button>
  <div style="margin-top:6px"><a href="${CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a>${b.insta?`<a href="https://www.instagram.com/${b.insta}/" target="_blank" rel="noopener">Instagram*</a>`:''}</div>
@@ -174,7 +173,7 @@ menu(){const M=MENU[S.bar],on=M.filter(g=>g.part===S.part);
  <p class="note" style="padding:20px 18px 28px">Если у вас есть пищевая аллергия или непереносимость продуктов, предупредите нас об этом заранее.${S.part==='бар'?' Алкоголь подаём только гостям старше 18 лет.':''}</p>`},
 events(){return`<section><h2 style="font-size:26px">Афиша</h2><div class="list">${EVENTS.map(e=>evRow(e)).join('')}</div></section>`},
 booking(){return`<section><h2 style="font-size:26px">Забронировать стол</h2><p style="margin-top:8px">Бронируем по телефону. Скажите день, время и сколько вас будет.</p>
- ${Object.entries(BARS).map(([k,b])=>`<div class="tick"><h3>${b.n}</h3><p class="soft">${b.adr}</p><p class="num">${b.tel}</p><p style="margin-bottom:14px">${status(b)}</p><a class="go" href="${call(b)}">Позвонить</a><div class="two"><button class="txt" data-copy="${b.tel}">Скопировать номер</button><a class="txt" href="${map(k)}" target="_blank" rel="noopener">На карте</a></div></div>`).join('')}</section>`}};
+ ${Object.entries(BARS).map(([k,b])=>`<div class="tick"><h3>${b.n}</h3><p class="soft">${b.adr}</p><p class="num">${b.tel}</p><p style="margin-bottom:14px">${status(b)}</p><a class="go" href="${call(b)}">Позвонить</a><div class="two"><button class="txt" data-copy="${b.tel}">Скопировать номер</button><a class="txt" href="${b.map}" target="_blank" rel="noopener">На карте</a></div></div>`).join('')}</section>`}};
 const pic=x=>x.img?`<img class="ph" src="img/${x.img}" width="900" height="628" alt="${x.n}">`:'';
 const groups=a=>a.map((g,i)=>`<div class="grp" id="g${i}"><h2>${g.n}</h2>${g.sub?`<p class="soft">${g.sub}</p>`:''}${pic(g)}${g.d.map(d=>`<div class="dish">${pic(d)}<div><h3>${d.n}${tags(d.m)}</h3>${d.p?`<i>${two(d.p)} ₽</i>`:''}</div>${d.v||d.t?`<p>${[two(d.v),d.t].filter(Boolean).join(' · ')}</p>`:''}${d.plus.map(x=>`<div class="plus"><span>+ ${x[0]}</span><i>${x[1]} ₽</i></div>`).join('')}</div>`).join('')}</div>`).join('');
 const norm=x=>x.toLowerCase().replace(/ё/g,'е');
